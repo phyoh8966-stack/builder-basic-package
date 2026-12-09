@@ -21,3 +21,9 @@
 {"timestamp":"01:47:44.860","source":"Server","level":"LOG","message":"✓ Compiled in 1880ms"}
 {"timestamp":"01:50:39.840","source":"Server","level":"LOG","message":"✓ Compiled in 1180ms"}
 {"timestamp":"01:51:27.530","source":"Server","level":"LOG","message":"✓ Compiled in 565ms"}
+{"timestamp":"01:55:38.212","source":"Server","level":"LOG","message":"✓ Compiled in 123ms"}
+{"timestamp":"01:56:02.833","source":"Server","level":"LOG","message":"✓ Compiled in 2.1s"}
+{"timestamp":"01:57:26.219","source":"Server","level":"LOG","message":"✓ Compiled in 1975ms"}
+{"timestamp":"01:57:32.463","source":"Server","level":"LOG","message":"✓ Compiled in 640ms"}
+{"timestamp":"01:57:39.990","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"01:58:14.566","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
