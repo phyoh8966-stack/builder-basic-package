@@ -800,12 +800,22 @@ img, video {
   border-color: rgb(216 204 190 / var(--tw-border-opacity, 1));
 }
 
+.border-amber-200 {
+  --tw-border-opacity: 1;
+  border-color: rgb(253 230 138 / var(--tw-border-opacity, 1));
+}
+
 .border-amber-200\/60 {
   border-color: #fde68a99;
 }
 
 .border-amber-200\/70 {
   border-color: #fde68ab3;
+}
+
+.border-amber-300 {
+  --tw-border-opacity: 1;
+  border-color: rgb(252 211 77 / var(--tw-border-opacity, 1));
 }
 
 .border-stone-200 {
@@ -875,6 +885,10 @@ img, video {
 
 .bg-amber-100\/80 {
   background-color: #fef3c7cc;
+}
+
+.bg-amber-50\/70 {
+  background-color: #fffbebb3;
 }
 
 .bg-amber-600\/25 {
@@ -965,6 +979,10 @@ img, video {
 
 .p-3 {
   padding: .75rem;
+}
+
+.p-3\.5 {
+  padding: .875rem;
 }
 
 .p-4 {
@@ -1310,6 +1328,11 @@ img, video {
 .text-amber-800 {
   --tw-text-opacity: 1;
   color: rgb(146 64 14 / var(--tw-text-opacity, 1));
+}
+
+.text-amber-900 {
+  --tw-text-opacity: 1;
+  color: rgb(120 53 15 / var(--tw-text-opacity, 1));
 }
 
 .text-blue-700 {
