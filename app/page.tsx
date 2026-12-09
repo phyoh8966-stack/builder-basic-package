@@ -30,7 +30,7 @@ export default function WeddingPage() {
         {/* အောက်ဆုံး Footer - Design By Surprise & Phone */}
         <footer className="mt-12 py-10 text-center border-t border-stone-200/60">
           <p className="font-serif italic text-sm tracking-widest text-stone-500">
-            Design By <span className="font-semibold text-stone-800 not-italic">Surprise</span>
+            Design By <span className="font-semibold text-stone-800 not-italic">Golden Hour</span>
           </p>
 
           <div className="mt-2.5">

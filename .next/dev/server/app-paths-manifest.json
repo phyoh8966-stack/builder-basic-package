@@ -1,3 +1,5 @@
 {
+  "/edit/[id]/page": "app/edit/[id]/page.js",
+  "/invite/[id]/page": "app/invite/[id]/page.js",
   "/page": "app/page.js"
 }

@@ -3,7 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Music } from "lucide-react";
 
-export default function MusicPlayer() {
+interface MusicPlayerProps {
+  musicUrl?: string;
+}
+
+export default function MusicPlayer({ musicUrl }: MusicPlayerProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
 
@@ -39,7 +43,7 @@ export default function MusicPlayer() {
       <audio
         id="bg-audio"
         ref={audioRef}
-        src="/music.mp3"
+        src={musicUrl || "/music.mp3"}
         loop
         preload="auto"
       />

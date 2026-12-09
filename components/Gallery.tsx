@@ -4,15 +4,23 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
-const photos = [
-  { src: "/gallery-1.jpg", alt: "Wedding Memory 1" },
-  { src: "/gallery-2.jpg", alt: "Wedding Memory 2" },
-  { src: "/gallery-3.jpg", alt: "Wedding Memory 3" },
-  { src: "/gallery-4.jpg", alt: "Wedding Memory 4" },
-
+const defaultPhotos = [
+  "/gallery-1.jpg",
+  "/gallery-2.jpg",
+  "/gallery-3.jpg",
+  "/gallery-4.jpg",
 ];
 
-export default function Gallery() {
+interface GalleryProps {
+  images?: string[];
+}
+
+export default function Gallery({ images }: GalleryProps) {
+  const photos = defaultPhotos.map((fallback, idx) => ({
+    src: images && images[idx] ? images[idx] : fallback,
+    alt: `Wedding Memory ${idx + 1}`,
+  }));
+
   const [active, setActive] = useState<number | null>(null);
 
   function move(direction: number) {
@@ -48,11 +56,10 @@ export default function Gallery() {
             <button
               type="button"
               onClick={() => setActive(index)}
-              key={photo.src}
+              key={index}
               aria-label={`View photo: ${photo.alt}`}
               className="group relative overflow-hidden rounded-xl bg-stone-200"
             >
-              {/* Local image ကို တိုက်ရိုက်ခေါ်ယူရန် photo.src ဟုသာ ထားပါ */}
               <img
                 src={photo.src}
                 alt={photo.alt}
@@ -92,7 +99,6 @@ export default function Gallery() {
             >
               <ChevronLeft />
             </button>
-            {/* Modal ထဲတွင်လည်း photo.src ကို တိုက်ရိုက်ပြသခြင်း */}
             <img
               onClick={(event) => event.stopPropagation()}
               src={photos[active].src}

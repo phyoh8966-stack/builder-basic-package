@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "canvas-confetti": "^1.9.3",
     "framer-motion": "^11.11.17",
     "lucide-react": "^0.468.0",

@@ -6,14 +6,29 @@ import { ArrowDown, MapPin } from "lucide-react";
 import confetti from "canvas-confetti";
 import CountdownTimer from "@/components/CountdownTimer";
 
-const weddingDate = "2026-12-07T08:00:00+06:30";
-
 interface HeroProps {
   onOpenInvitation?: () => void;
   isOpen?: boolean;
+  groomShort?: string;
+  brideShort?: string;
+  cityEn?: string;
+  dateDisplayEn?: string;
+  countdownIso?: string;
+  heroImage?: string;
 }
 
-export default function Hero({ onOpenInvitation, isOpen }: HeroProps) {
+export default function Hero({
+  onOpenInvitation,
+  isOpen,
+  groomShort = "Phyo",
+  brideShort = "Nwe",
+  cityEn = "MAGWAY, Myanmar",
+  dateDisplayEn = "Monday · 7 December · 2026 · 8:00 AM - 12:00 PM",
+  countdownIso = "2026-12-25T08:00:00+06:30",
+  heroImage,
+}: HeroProps) {
+  const bgUrl = heroImage || "/hero-bg.jpg";
+
   const petals = useMemo(
     () =>
       Array.from({ length: 16 }, (_, index) => ({
@@ -49,8 +64,7 @@ export default function Hero({ onOpenInvitation, isOpen }: HeroProps) {
       <div
         className="absolute inset-0 bg-cover bg-center opacity-55"
         style={{
-          backgroundImage:
-            "linear-gradient(180deg,rgba(30,25,22,.12),rgba(30,25,22,.78)),url('/hero-bg.jpg')",
+          backgroundImage: `linear-gradient(180deg,rgba(30,25,22,.12),rgba(30,25,22,.78)),url('${bgUrl}')`,
         }}
       />
       {petals.map((petal, index) => (
@@ -80,7 +94,9 @@ export default function Hero({ onOpenInvitation, isOpen }: HeroProps) {
           transition={{ duration: 1, delay: 0.15 }}
           className="font-display mt-5 text-[3.8rem] font-light leading-[0.83] tracking-[-0.06em] sm:mt-7 sm:text-8xl md:text-9xl"
         >
-          Phyo <span className="block py-3 text-[2rem] italic text-[#D4AF37] sm:text-4xl">&</span> Nwe
+          {groomShort}{" "}
+          <span className="block py-3 text-[2rem] italic text-[#D4AF37] sm:text-4xl">&amp;</span>{" "}
+          {brideShort}
         </motion.h1>
         <motion.p
           initial={{ opacity: 0 }}
@@ -94,15 +110,15 @@ export default function Hero({ onOpenInvitation, isOpen }: HeroProps) {
         </motion.p>
         <div className="mt-6 flex items-center gap-2 text-sm text-white/80 sm:mt-9">
           <MapPin size={14} strokeWidth={1.5} className="text-[#D4AF37]" />
-          <span>MAGWAY, Myanmar</span>
+          <span>{cityEn}</span>
         </div>
         <div className="my-5 h-px w-12 bg-[#D4AF37]/70 sm:my-8" />
 
         <p className="mb-3 text-[10px] uppercase tracking-[0.24em] text-white/70 sm:mb-5">
-          Monday · 7 December · 2026 · 8:00 AM - 12:00 PM
+          {dateDisplayEn}
         </p>
 
-        <CountdownTimer date={weddingDate} />
+        <CountdownTimer date={countdownIso} />
 
         {!isOpen && (
           <button

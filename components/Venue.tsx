@@ -1,20 +1,31 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight, MapPin, Gift } from "lucide-react";
 
-const venueName = "နန်းထိုက်သူ ဟိုတယ် (Nan Htike Thu Hotel)";
-const venueAddress = "ကမ်းနားလမ်း၊ မကွေးမြို့ (Kannar Road, Magway)";
-const directionsUrl = "https://maps.app.goo.gl/oNYVoDF7AGHp6rd2A";
-const embedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(
-  "Nan Htike Thu Hotel, Kannar Road, Magway"
-)}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
+interface VenueProps {
+  venueName?: string;
+  venueAddress?: string;
+  mapsUrl?: string;
+  mapsQuery?: string;
+  kpayName?: string;
+  qrImage?: string;
+}
 
-export default function Venue() {
+export default function Venue({
+  venueName = "နန်းထိုက်သူ ဟိုတယ် (Nan Htike Thu Hotel)",
+  venueAddress = "ကမ်းနားလမ်း၊ မကွေးမြို့ (Kannar Road, Magway)",
+  mapsUrl = "https://maps.app.goo.gl/oNYVoDF7AGHp6rd2A",
+  mapsQuery = "Nan Htike Thu Hotel, Kannar Road, Magway",
+  kpayName = "Cho Sandar Kyaw (KBZPay)",
+  qrImage,
+}: VenueProps) {
+  const embedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(
+    mapsQuery
+  )}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
+
   return (
     <section id="venue" className="bg-[#F1EAE3] px-5 py-20 sm:px-8 sm:py-28">
-      {/* Location Details & Map */}
       <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
         <motion.div
           initial={{ opacity: 0, x: -18 }}
@@ -26,7 +37,7 @@ export default function Venue() {
             Find your way
           </p>
           <h2 className="font-display mt-3 text-4xl font-light leading-tight sm:text-5xl md:text-6xl text-stone-900">
-            Meet us in<br />Magway
+            Wedding<br />Venue
           </h2>
           <div className="mt-7 flex items-start gap-3 text-stone-700">
             <MapPin size={18} className="mt-1 shrink-0 text-[#B08C4A]" />
@@ -39,7 +50,7 @@ export default function Venue() {
             We look forward to welcoming you. Please allow a little extra time for your journey and arrive 15 minutes before the ceremony.
           </p>
           <a
-            href={directionsUrl}
+            href={mapsUrl}
             target="_blank"
             rel="noreferrer"
             className="mt-6 inline-flex items-center gap-2 border-b border-[#B08C4A] pb-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-800 transition hover:text-[#B08C4A]"
@@ -67,7 +78,6 @@ export default function Venue() {
         </motion.div>
       </div>
 
-      {/* Wedding Gift (KBZPay QR Only) */}
       <motion.div
         initial={{ opacity: 0, y: 25 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -92,21 +102,14 @@ export default function Venue() {
                 <Gift size={16} />
                 <span className="text-[11px] font-bold tracking-[0.18em] uppercase">KBZPay</span>
               </div>
-              <h4 className="font-semibold text-lg text-stone-800">
-                မင်္ဂလာလက်ဖွဲ့
-              </h4>
-              <p className="text-xs text-stone-500 mt-1">
-                Cho Sandar Kyaw (KBZPay)
-              </p>
+              <h4 className="font-semibold text-lg text-stone-800">မင်္ဂလာလက်ဖွဲ့</h4>
+              <p className="text-xs text-stone-500 mt-1">{kpayName}</p>
             </div>
 
             <div className="my-6 p-2 bg-white rounded-xl shadow-sm border border-stone-200 flex items-center justify-center min-h-[260px] w-full max-w-[240px]">
-              <Image
-                src="/kpay-qr.jpg"
+              <img
+                src={qrImage || "/kpay-qr.jpg"}
                 alt="KBZPay QR Code"
-                width={200}
-                height={300}
-                loading="eager"
                 className="w-44 h-auto max-h-[250px] object-contain rounded-lg"
               />
             </div>
