@@ -29,7 +29,6 @@ function EditInvitationPage() {
     const [copied, setCopied] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
     const [uploadingField, setUploadingField] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(null);
     const [form, setForm] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])({
-        custom_slug: "",
         groom_short: "",
         bride_short: "",
         groom_hometown_mm: "",
@@ -77,7 +76,6 @@ function EditInvitationPage() {
             }
             const existingGallery = Array.isArray(data.gallery_images) ? data.gallery_images : [];
             setForm({
-                custom_slug: data.custom_slug || id,
                 groom_short: data.groom_short || "",
                 bride_short: data.bride_short || "",
                 groom_hometown_mm: data.groom_hometown_mm || "",
@@ -122,14 +120,13 @@ function EditInvitationPage() {
             children: "ဖိတ်စာဒေတာ ဖွင့်နေပါသည်..."
         }, void 0, false, {
             fileName: "[project]/app/invite/[id]/page.tsx",
-            lineNumber: 112,
+            lineNumber: 110,
             columnNumber: 12
         }, this);
     }
     if (notExist) {
         (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["notFound"])();
     }
-    const cleanSlug = (val)=>val.toLowerCase().trim().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "");
     const uploadFile = async (file, folder)=>{
         const ext = file.name.split(".").pop();
         const filePath = `${id}/${folder}-${Date.now()}.${ext}`;
@@ -177,29 +174,18 @@ function EditInvitationPage() {
     };
     const handleSave = async (e)=>{
         e.preventDefault();
-        const finalSlug = cleanSlug(form.custom_slug) || id;
         setSaving(true);
         const { error } = await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$supabase$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["supabase"].from("invitations").update({
             ...form,
-            custom_slug: finalSlug,
             updated_at: new Date().toISOString()
         }).eq("id", id);
         setSaving(false);
         if (error) {
-            if (error.message.includes("duplicate") || error.message.includes("unique")) {
-                alert("ဒီ Link နာမည်ကို အခြားဖိတ်စာမှာ သုံးထားပြီးသား ဖြစ်နေပါတယ် — နောက်တစ်မျိုး ပြောင်းပေးပါ။");
-            } else {
-                alert("သိမ်းဆည်းမှု မအောင်မြင်ပါ: " + error.message);
-            }
+            alert("သိမ်းဆည်းမှု မအောင်မြင်ပါ: " + error.message);
         } else {
-            setForm((prev)=>({
-                    ...prev,
-                    custom_slug: finalSlug
-                }));
             alert("ဖိတ်စာအချက်အလက်များ အောင်မြင်စွာ သိမ်းဆည်းပြီးပါပြီ!");
         }
     };
-    const activeSlug = cleanSlug(form.custom_slug) || id;
     const inviteUrl = ("TURBOPACK compile-time falsy", 0) ? "TURBOPACK unreachable" : "";
     const copyLink = ()=>{
         navigator.clipboard.writeText(inviteUrl);
@@ -217,12 +203,12 @@ function EditInvitationPage() {
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                             className: "text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-100 px-3 py-1 rounded-full",
                             children: [
-                                "Basic Package Editor • Slot: ",
+                                "Basic Package Editor • ID: ",
                                 id
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/invite/[id]/page.tsx",
-                            lineNumber: 217,
+                            lineNumber: 195,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
@@ -230,42 +216,11 @@ function EditInvitationPage() {
                             children: "မင်္ဂလာဖိတ်စာ ပြင်ဆင်ရန်"
                         }, void 0, false, {
                             fileName: "[project]/app/invite/[id]/page.tsx",
-                            lineNumber: 220,
+                            lineNumber: 198,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "mt-4 bg-amber-50/70 border border-amber-200 p-3.5 rounded-xl",
-                            children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
-                                    className: "block text-xs font-bold text-amber-900 mb-1",
-                                    children: "ဖိတ်စာ Link အမည် ပြောင်းရန် (အင်္ဂလိပ်စာလုံးသေးနှင့် - သာ သုံးပါ၊ ဥပမာ- phyo-and-khin)"
-                                }, void 0, false, {
-                                    fileName: "[project]/app/invite/[id]/page.tsx",
-                                    lineNumber: 226,
-                                    columnNumber: 13
-                                }, this),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
-                                    type: "text",
-                                    value: form.custom_slug,
-                                    onChange: (e)=>setForm({
-                                            ...form,
-                                            custom_slug: e.target.value
-                                        }),
-                                    placeholder: "ဥပမာ- phyo-and-khin",
-                                    className: "w-full border border-amber-300 bg-white rounded-lg px-3 py-2 text-sm font-medium text-stone-800"
-                                }, void 0, false, {
-                                    fileName: "[project]/app/invite/[id]/page.tsx",
-                                    lineNumber: 229,
-                                    columnNumber: 13
-                                }, this)
-                            ]
-                        }, void 0, true, {
-                            fileName: "[project]/app/invite/[id]/page.tsx",
-                            lineNumber: 225,
-                            columnNumber: 11
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "mt-3 flex flex-col sm:flex-row gap-2",
+                            className: "mt-4 flex flex-col sm:flex-row gap-2",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
                                     type: "text",
@@ -274,7 +229,7 @@ function EditInvitationPage() {
                                     className: "flex-1 text-sm bg-stone-50 border border-stone-300 rounded-lg px-3 py-2 text-stone-600"
                                 }, void 0, false, {
                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                    lineNumber: 239,
+                                    lineNumber: 202,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -284,30 +239,30 @@ function EditInvitationPage() {
                                     children: copied ? "ကူးယူပြီး ✓" : "ဖိတ်စာလင့်ခ် ကူးယူရန်"
                                 }, void 0, false, {
                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                    lineNumber: 245,
+                                    lineNumber: 208,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
-                                    href: `/invite/${activeSlug}`,
+                                    href: `/invite/${id}`,
                                     target: "_blank",
                                     rel: "noreferrer",
                                     className: "px-4 py-2 bg-amber-700 text-white text-sm rounded-lg text-center hover:bg-amber-600",
                                     children: "ဖိတ်စာကြည့်ရန် ↗"
                                 }, void 0, false, {
                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                    lineNumber: 252,
+                                    lineNumber: 215,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/invite/[id]/page.tsx",
-                            lineNumber: 238,
+                            lineNumber: 201,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/app/invite/[id]/page.tsx",
-                    lineNumber: 216,
+                    lineNumber: 194,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
@@ -322,7 +277,7 @@ function EditInvitationPage() {
                                     children: "၁။ အပေါ်ဆုံး စာမျက်နှာ (Hero & Countdown)"
                                 }, void 0, false, {
                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                    lineNumber: 266,
+                                    lineNumber: 229,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -335,7 +290,7 @@ function EditInvitationPage() {
                                                     children: "သတို့သား အမည်တို (Eng)"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 271,
+                                                    lineNumber: 234,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -348,13 +303,13 @@ function EditInvitationPage() {
                                                     className: "w-full border rounded-lg px-3 py-2 text-sm"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 274,
+                                                    lineNumber: 237,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/invite/[id]/page.tsx",
-                                            lineNumber: 270,
+                                            lineNumber: 233,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -364,7 +319,7 @@ function EditInvitationPage() {
                                                     children: "သတို့သမီး အမည်တို (Eng)"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 282,
+                                                    lineNumber: 245,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -377,13 +332,13 @@ function EditInvitationPage() {
                                                     className: "w-full border rounded-lg px-3 py-2 text-sm"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 285,
+                                                    lineNumber: 248,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/invite/[id]/page.tsx",
-                                            lineNumber: 281,
+                                            lineNumber: 244,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -393,7 +348,7 @@ function EditInvitationPage() {
                                                     children: "မြို့အမည် (Eng)"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 293,
+                                                    lineNumber: 256,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -406,13 +361,13 @@ function EditInvitationPage() {
                                                     className: "w-full border rounded-lg px-3 py-2 text-sm"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 296,
+                                                    lineNumber: 259,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/invite/[id]/page.tsx",
-                                            lineNumber: 292,
+                                            lineNumber: 255,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -422,7 +377,7 @@ function EditInvitationPage() {
                                                     children: "Countdown အချိန် (YYYY-MM-DDTHH:MM:SS+06:30)"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 304,
+                                                    lineNumber: 267,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -435,19 +390,19 @@ function EditInvitationPage() {
                                                     className: "w-full border rounded-lg px-3 py-2 text-sm"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 307,
+                                                    lineNumber: 270,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/invite/[id]/page.tsx",
-                                            lineNumber: 303,
+                                            lineNumber: 266,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                    lineNumber: 269,
+                                    lineNumber: 232,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -457,7 +412,7 @@ function EditInvitationPage() {
                                             children: "Hero ရက်စွဲနှင့် အချိန် စာသား (Eng)"
                                         }, void 0, false, {
                                             fileName: "[project]/app/invite/[id]/page.tsx",
-                                            lineNumber: 316,
+                                            lineNumber: 279,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -470,19 +425,19 @@ function EditInvitationPage() {
                                             className: "w-full border rounded-lg px-3 py-2 text-sm"
                                         }, void 0, false, {
                                             fileName: "[project]/app/invite/[id]/page.tsx",
-                                            lineNumber: 319,
+                                            lineNumber: 282,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                    lineNumber: 315,
+                                    lineNumber: 278,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/invite/[id]/page.tsx",
-                            lineNumber: 265,
+                            lineNumber: 228,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -493,7 +448,7 @@ function EditInvitationPage() {
                                     children: "၂။ မြန်မာ ဖိတ်ကြားလွှာကတ် (မိဘနှင့် မောင်နှံအမည်များ)"
                                 }, void 0, false, {
                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                    lineNumber: 330,
+                                    lineNumber: 293,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -506,7 +461,7 @@ function EditInvitationPage() {
                                                     children: "သတို့သား နေရပ်"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 335,
+                                                    lineNumber: 298,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -519,13 +474,13 @@ function EditInvitationPage() {
                                                     className: "w-full border rounded-lg px-3 py-2 text-sm"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 338,
+                                                    lineNumber: 301,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/invite/[id]/page.tsx",
-                                            lineNumber: 334,
+                                            lineNumber: 297,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -535,7 +490,7 @@ function EditInvitationPage() {
                                                     children: "သတို့သား မိဘအမည်"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 346,
+                                                    lineNumber: 309,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -548,13 +503,13 @@ function EditInvitationPage() {
                                                     className: "w-full border rounded-lg px-3 py-2 text-sm"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 349,
+                                                    lineNumber: 312,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/invite/[id]/page.tsx",
-                                            lineNumber: 345,
+                                            lineNumber: 308,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -565,7 +520,7 @@ function EditInvitationPage() {
                                                     children: "သတို့သား အမည်အပြည့်အစုံ (မြန်မာ)"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 357,
+                                                    lineNumber: 320,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -578,13 +533,13 @@ function EditInvitationPage() {
                                                     className: "w-full border rounded-lg px-3 py-2 text-sm"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 360,
+                                                    lineNumber: 323,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/invite/[id]/page.tsx",
-                                            lineNumber: 356,
+                                            lineNumber: 319,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -594,7 +549,7 @@ function EditInvitationPage() {
                                                     children: "သတို့သမီး နေရပ်"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 369,
+                                                    lineNumber: 332,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -607,13 +562,13 @@ function EditInvitationPage() {
                                                     className: "w-full border rounded-lg px-3 py-2 text-sm"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 372,
+                                                    lineNumber: 335,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/invite/[id]/page.tsx",
-                                            lineNumber: 368,
+                                            lineNumber: 331,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -623,7 +578,7 @@ function EditInvitationPage() {
                                                     children: "သတို့သမီး မိဘအမည်"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 380,
+                                                    lineNumber: 343,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -636,13 +591,13 @@ function EditInvitationPage() {
                                                     className: "w-full border rounded-lg px-3 py-2 text-sm"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 383,
+                                                    lineNumber: 346,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/invite/[id]/page.tsx",
-                                            lineNumber: 379,
+                                            lineNumber: 342,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -653,7 +608,7 @@ function EditInvitationPage() {
                                                     children: "သတို့သမီး အမည်အပြည့်အစုံ (မြန်မာ)"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 391,
+                                                    lineNumber: 354,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -666,25 +621,25 @@ function EditInvitationPage() {
                                                     className: "w-full border rounded-lg px-3 py-2 text-sm"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 394,
+                                                    lineNumber: 357,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/invite/[id]/page.tsx",
-                                            lineNumber: 390,
+                                            lineNumber: 353,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                    lineNumber: 333,
+                                    lineNumber: 296,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/invite/[id]/page.tsx",
-                            lineNumber: 329,
+                            lineNumber: 292,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -695,7 +650,7 @@ function EditInvitationPage() {
                                     children: "၃။ ပွဲရက်၊ ခန်းမ၊ မြေပုံ နှင့် KBZPay"
                                 }, void 0, false, {
                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                    lineNumber: 406,
+                                    lineNumber: 369,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -708,7 +663,7 @@ function EditInvitationPage() {
                                                     children: "ကတ်ပေါ်မှ ရက်စွဲ"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 411,
+                                                    lineNumber: 374,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -721,13 +676,13 @@ function EditInvitationPage() {
                                                     className: "w-full border rounded-lg px-3 py-2 text-sm"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 414,
+                                                    lineNumber: 377,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/invite/[id]/page.tsx",
-                                            lineNumber: 410,
+                                            lineNumber: 373,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -737,7 +692,7 @@ function EditInvitationPage() {
                                                     children: "ပွဲအချိန်"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 422,
+                                                    lineNumber: 385,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -750,13 +705,13 @@ function EditInvitationPage() {
                                                     className: "w-full border rounded-lg px-3 py-2 text-sm"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 425,
+                                                    lineNumber: 388,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/invite/[id]/page.tsx",
-                                            lineNumber: 421,
+                                            lineNumber: 384,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -766,7 +721,7 @@ function EditInvitationPage() {
                                                     children: "ခန်းမအမည်"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 433,
+                                                    lineNumber: 396,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -779,13 +734,13 @@ function EditInvitationPage() {
                                                     className: "w-full border rounded-lg px-3 py-2 text-sm"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 436,
+                                                    lineNumber: 399,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/invite/[id]/page.tsx",
-                                            lineNumber: 432,
+                                            lineNumber: 395,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -795,7 +750,7 @@ function EditInvitationPage() {
                                                     children: "ခန်းမလိပ်စာ"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 444,
+                                                    lineNumber: 407,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -808,13 +763,13 @@ function EditInvitationPage() {
                                                     className: "w-full border rounded-lg px-3 py-2 text-sm"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 447,
+                                                    lineNumber: 410,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/invite/[id]/page.tsx",
-                                            lineNumber: 443,
+                                            lineNumber: 406,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -824,7 +779,7 @@ function EditInvitationPage() {
                                                     children: "Google Maps Link"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 455,
+                                                    lineNumber: 418,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -837,13 +792,13 @@ function EditInvitationPage() {
                                                     className: "w-full border rounded-lg px-3 py-2 text-sm"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 458,
+                                                    lineNumber: 421,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/invite/[id]/page.tsx",
-                                            lineNumber: 454,
+                                            lineNumber: 417,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -853,7 +808,7 @@ function EditInvitationPage() {
                                                     children: "မြေပုံတွင် ရှာမည့် နေရာအမည် (Eng)"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 466,
+                                                    lineNumber: 429,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -866,13 +821,13 @@ function EditInvitationPage() {
                                                     className: "w-full border rounded-lg px-3 py-2 text-sm"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 469,
+                                                    lineNumber: 432,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/invite/[id]/page.tsx",
-                                            lineNumber: 465,
+                                            lineNumber: 428,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -883,7 +838,7 @@ function EditInvitationPage() {
                                                     children: "KBZPay အကောင့်အမည်"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 477,
+                                                    lineNumber: 440,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -896,25 +851,25 @@ function EditInvitationPage() {
                                                     className: "w-full border rounded-lg px-3 py-2 text-sm"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 480,
+                                                    lineNumber: 443,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/invite/[id]/page.tsx",
-                                            lineNumber: 476,
+                                            lineNumber: 439,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                    lineNumber: 409,
+                                    lineNumber: 372,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/invite/[id]/page.tsx",
-                            lineNumber: 405,
+                            lineNumber: 368,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -925,7 +880,7 @@ function EditInvitationPage() {
                                     children: "၄။ ဓာတ်ပုံများ နှင့် နောက်ခံသီချင်း ပြောင်းရန်"
                                 }, void 0, false, {
                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                    lineNumber: 492,
+                                    lineNumber: 455,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -936,7 +891,7 @@ function EditInvitationPage() {
                                             children: "အပေါ်ဆုံး မျက်နှာဖုံးဓာတ်ပုံ (Hero Background)"
                                         }, void 0, false, {
                                             fileName: "[project]/app/invite/[id]/page.tsx",
-                                            lineNumber: 498,
+                                            lineNumber: 461,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -948,7 +903,7 @@ function EditInvitationPage() {
                                                     className: "h-16 w-24 object-cover rounded border"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 502,
+                                                    lineNumber: 465,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -958,7 +913,7 @@ function EditInvitationPage() {
                                                     className: "text-xs text-stone-600"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 507,
+                                                    lineNumber: 470,
                                                     columnNumber: 17
                                                 }, this),
                                                 uploadingField === "hero_image" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -966,19 +921,19 @@ function EditInvitationPage() {
                                                     children: "တင်နေပါသည်..."
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 514,
+                                                    lineNumber: 477,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/invite/[id]/page.tsx",
-                                            lineNumber: 501,
+                                            lineNumber: 464,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                    lineNumber: 497,
+                                    lineNumber: 460,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -989,7 +944,7 @@ function EditInvitationPage() {
                                             children: "Gallery အမှတ်တရ ဓာတ်ပုံ (၄) ပုံ"
                                         }, void 0, false, {
                                             fileName: "[project]/app/invite/[id]/page.tsx",
-                                            lineNumber: 521,
+                                            lineNumber: 484,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1008,7 +963,7 @@ function EditInvitationPage() {
                                                             className: "h-14 w-14 object-cover rounded border shrink-0"
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/invite/[id]/page.tsx",
-                                                            lineNumber: 527,
+                                                            lineNumber: 490,
                                                             columnNumber: 21
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1023,7 +978,7 @@ function EditInvitationPage() {
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                                    lineNumber: 533,
+                                                                    lineNumber: 496,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -1033,7 +988,7 @@ function EditInvitationPage() {
                                                                     className: "text-[11px] text-stone-600 w-full"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                                    lineNumber: 536,
+                                                                    lineNumber: 499,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 uploadingField === `gallery-${idx}` && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1041,30 +996,30 @@ function EditInvitationPage() {
                                                                     children: "တင်နေပါသည်..."
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                                    lineNumber: 543,
+                                                                    lineNumber: 506,
                                                                     columnNumber: 25
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/app/invite/[id]/page.tsx",
-                                                            lineNumber: 532,
+                                                            lineNumber: 495,
                                                             columnNumber: 21
                                                         }, this)
                                                     ]
                                                 }, idx, true, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 526,
+                                                    lineNumber: 489,
                                                     columnNumber: 19
                                                 }, this))
                                         }, void 0, false, {
                                             fileName: "[project]/app/invite/[id]/page.tsx",
-                                            lineNumber: 524,
+                                            lineNumber: 487,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                    lineNumber: 520,
+                                    lineNumber: 483,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1075,7 +1030,7 @@ function EditInvitationPage() {
                                             children: "KBZPay QR Code ဓာတ်ပုံ"
                                         }, void 0, false, {
                                             fileName: "[project]/app/invite/[id]/page.tsx",
-                                            lineNumber: 553,
+                                            lineNumber: 516,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1087,7 +1042,7 @@ function EditInvitationPage() {
                                                     className: "h-16 w-16 object-contain rounded border bg-stone-50"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 557,
+                                                    lineNumber: 520,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -1097,7 +1052,7 @@ function EditInvitationPage() {
                                                     className: "text-xs text-stone-600"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 562,
+                                                    lineNumber: 525,
                                                     columnNumber: 17
                                                 }, this),
                                                 uploadingField === "qr_image" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1105,19 +1060,19 @@ function EditInvitationPage() {
                                                     children: "တင်နေပါသည်..."
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 569,
+                                                    lineNumber: 532,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/invite/[id]/page.tsx",
-                                            lineNumber: 556,
+                                            lineNumber: 519,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                    lineNumber: 552,
+                                    lineNumber: 515,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1128,7 +1083,7 @@ function EditInvitationPage() {
                                             children: "နောက်ခံသီချင်း (.mp3 ဖိုင်)"
                                         }, void 0, false, {
                                             fileName: "[project]/app/invite/[id]/page.tsx",
-                                            lineNumber: 576,
+                                            lineNumber: 539,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1140,7 +1095,7 @@ function EditInvitationPage() {
                                                     className: "h-9 max-w-full"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 580,
+                                                    lineNumber: 543,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -1150,7 +1105,7 @@ function EditInvitationPage() {
                                                     className: "text-xs text-stone-600"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 585,
+                                                    lineNumber: 548,
                                                     columnNumber: 17
                                                 }, this),
                                                 uploadingField === "music_url" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1158,25 +1113,25 @@ function EditInvitationPage() {
                                                     children: "တင်နေပါသည်..."
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 592,
+                                                    lineNumber: 555,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/invite/[id]/page.tsx",
-                                            lineNumber: 579,
+                                            lineNumber: 542,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                    lineNumber: 575,
+                                    lineNumber: 538,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/invite/[id]/page.tsx",
-                            lineNumber: 491,
+                            lineNumber: 454,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1187,7 +1142,7 @@ function EditInvitationPage() {
                                     children: "၅။ အောက်ခြေ Credit နာမည် နှင့် ဖုန်းနံပါတ်"
                                 }, void 0, false, {
                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                    lineNumber: 600,
+                                    lineNumber: 563,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1200,7 +1155,7 @@ function EditInvitationPage() {
                                                     children: "Design By (Studio / အမည်)"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 605,
+                                                    lineNumber: 568,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -1213,13 +1168,13 @@ function EditInvitationPage() {
                                                     className: "w-full border rounded-lg px-3 py-2 text-sm"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 608,
+                                                    lineNumber: 571,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/invite/[id]/page.tsx",
-                                            lineNumber: 604,
+                                            lineNumber: 567,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1229,7 +1184,7 @@ function EditInvitationPage() {
                                                     children: "ဆက်သွယ်ရန် ဖုန်းနံပါတ်"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 616,
+                                                    lineNumber: 579,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -1242,25 +1197,25 @@ function EditInvitationPage() {
                                                     className: "w-full border rounded-lg px-3 py-2 text-sm"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                                    lineNumber: 619,
+                                                    lineNumber: 582,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/invite/[id]/page.tsx",
-                                            lineNumber: 615,
+                                            lineNumber: 578,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/invite/[id]/page.tsx",
-                                    lineNumber: 603,
+                                    lineNumber: 566,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/invite/[id]/page.tsx",
-                            lineNumber: 599,
+                            lineNumber: 562,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1270,24 +1225,24 @@ function EditInvitationPage() {
                             children: saving ? "သိမ်းဆည်းနေပါသည်..." : "ပြင်ဆင်မှုများ သိမ်းဆည်းရန် (Save Changes)"
                         }, void 0, false, {
                             fileName: "[project]/app/invite/[id]/page.tsx",
-                            lineNumber: 629,
+                            lineNumber: 592,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/app/invite/[id]/page.tsx",
-                    lineNumber: 263,
+                    lineNumber: 226,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/app/invite/[id]/page.tsx",
-            lineNumber: 215,
+            lineNumber: 193,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/app/invite/[id]/page.tsx",
-        lineNumber: 214,
+        lineNumber: 192,
         columnNumber: 5
     }, this);
 }

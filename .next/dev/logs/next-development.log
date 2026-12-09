@@ -18,3 +18,6 @@
 {"timestamp":"00:21:50.681","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
 {"timestamp":"01:39:38.671","source":"Server","level":"LOG","message":"✓ Compiled in 5.1s"}
 {"timestamp":"01:40:17.103","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"01:47:44.860","source":"Server","level":"LOG","message":"✓ Compiled in 1880ms"}
+{"timestamp":"01:50:39.840","source":"Server","level":"LOG","message":"✓ Compiled in 1180ms"}
+{"timestamp":"01:51:27.530","source":"Server","level":"LOG","message":"✓ Compiled in 565ms"}
